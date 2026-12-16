@@ -1,0 +1,5 @@
+représentation,P@10 thématique,P@10 famille,sim. intra/inter
+BoW (comptes),0.495,0.674,2.56
+TF-IDF,0.608,0.77,2.72
+Word2Vec (moyenne),0.603,0.793,1.1399999856948853
+Word2Vec (moyenne pondérée IDF),0.616,0.8,1.1699999570846558

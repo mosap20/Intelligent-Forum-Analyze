@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Classical vs LLM (Qwen2.5-3B, temperature 0) vs hybrid classification on the same stratified sample of 200 test messages (10 per class).}
+\label{tab:llm}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Method} & \textbf{Accuracy} & \textbf{F1} & \textbf{Invalid answers} & \textbf{Latency (s/msg)} \\
+\midrule
+Naive Bayes (TF-IDF) & 0.770 & 0.755 & 0 & 0.000 \\
+KNN (TF-IDF) & \textbf{0.790} & \textbf{0.781} & 0 & 0.000 \\
+LLM P1 zero-shot & 0.360 & 0.345 & 12 & 0.108 \\
+LLM P2 zero-shot + label descriptions & 0.395 & 0.374 & 12 & 0.112 \\
+LLM P3 few-shot & 0.230 & 0.222 & 31 & 0.311 \\
+Hybrid: NB top-3 + LLM & 0.580 & 0.574 & 1 & 0.158 \\
+\bottomrule
+\end{tabular}
+\end{table}

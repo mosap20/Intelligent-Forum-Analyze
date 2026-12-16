@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Comparison of vector representations for message similarity (1,000 test queries, 10 nearest training messages, cosine).}
+\label{tab:rep}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Representation} & \textbf{P@10 (topic)} & \textbf{P@10 (family)} & \textbf{Intra/inter sim.} \\
+\midrule
+BoW (counts) & 0.495 & 0.674 & 2.560 \\
+TF-IDF & 0.608 & 0.770 & 2.720 \\
+Word2Vec (mean) & 0.603 & 0.793 & 1.140 \\
+Word2Vec (IDF-weighted mean) & \textbf{0.616} & \textbf{0.800} & 1.170 \\
+\bottomrule
+\end{tabular}
+\end{table}

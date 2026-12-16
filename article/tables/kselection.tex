@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{K-means on TF-IDF + LSA (100 dimensions): agreement with the 20 newsgroups as a function of k (labels used only for evaluation).}
+\label{tab:ksel}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{k} & \textbf{ARI} & \textbf{NMI} & \textbf{Purity} & \textbf{Silhouette} \\
+\midrule
+5 & 0.155 & 0.411 & 0.231 & 0.036 \\
+7 & 0.238 & 0.467 & 0.312 & 0.045 \\
+10 & 0.271 & 0.509 & 0.404 & 0.052 \\
+12 & 0.276 & 0.524 & 0.439 & 0.056 \\
+15 & 0.287 & \textbf{0.542} & 0.532 & 0.064 \\
+18 & 0.309 & 0.540 & 0.526 & 0.066 \\
+20 & \textbf{0.313} & 0.539 & 0.561 & 0.070 \\
+22 & 0.282 & 0.518 & 0.534 & 0.072 \\
+25 & 0.293 & 0.522 & 0.563 & 0.074 \\
+30 & 0.292 & 0.514 & 0.568 & 0.079 \\
+\bottomrule
+\end{tabular}
+\end{table}

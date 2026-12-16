@@ -1,0 +1,21 @@
+,F1 NB multinomial + TF-IDF,F1 KNN + TF-IDF
+alt.atheism,0.615,0.632
+comp.graphics,0.738,0.722
+comp.os.ms-windows.misc,0.694,0.652
+comp.sys.ibm.pc.hardware,0.689,0.641
+comp.sys.mac.hardware,0.776,0.711
+comp.windows.x,0.825,0.776
+misc.forsale,0.799,0.727
+rec.autos,0.85,0.799
+rec.motorcycles,0.857,0.819
+rec.sport.baseball,0.93,0.906
+rec.sport.hockey,0.965,0.919
+sci.crypt,0.847,0.882
+sci.electronics,0.717,0.664
+sci.med,0.867,0.836
+sci.space,0.869,0.839
+soc.religion.christian,0.73,0.748
+talk.politics.guns,0.725,0.74
+talk.politics.mideast,0.862,0.814
+talk.politics.misc,0.588,0.601
+talk.religion.misc,0.346,0.59

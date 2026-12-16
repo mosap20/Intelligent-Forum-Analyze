@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Retrieval quality for short queries (subjects of 200 test messages; the query's own thread is excluded).}
+\label{tab:retrieval}
+\begin{tabular}{lr}
+\toprule
+\textbf{Retrieval method} & \textbf{P@5 (same topic)} \\
+\midrule
+TF-IDF (lexical) & 0.514 \\
+Word2Vec (IDF-weighted mean) & 0.566 \\
+nomic-embed-text (dense) & \textbf{0.632} \\
+Hybrid RRF (TF-IDF + dense) & 0.591 \\
+\bottomrule
+\end{tabular}
+\end{table}

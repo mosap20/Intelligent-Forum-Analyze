@@ -1,0 +1,4 @@
+étape,vocabulaire,occurrences,réduction_vocab_%
+tokens bruts,63174,2141023,0.0
+sans mots vides / tokens courts,62268,982187,1.4
+lemmatisé,50980,959680,19.3

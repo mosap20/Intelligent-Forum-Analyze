@@ -1,0 +1,8 @@
+{
+  "nb_alpha": 0.1,
+  "knn_k": 10,
+  "kmeans_k": 20,
+  "svd_components": 100,
+  "tfidf_min_df": 3,
+  "tfidf_max_df": 0.5
+}

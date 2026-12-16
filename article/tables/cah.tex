@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Hierarchical agglomerative clustering (HAC) vs K-means on a stratified sample of 2,000 messages (100 per class), cut at 20 clusters and at 7 clusters (families).}
+\label{tab:cah}
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Method} & \textbf{ARI (20)} & \textbf{NMI (20)} & \textbf{Purity (20)} & \textbf{ARI (7 fam.)} & \textbf{NMI (7 fam.)} & \textbf{Largest cluster} \\
+\midrule
+HAC Ward (Euclidean) & 0.216 & 0.465 & 0.466 & 0.318 & 0.485 & 302 \\
+HAC average (cosine) & 0.179 & 0.414 & 0.330 & 0.082 & 0.205 & 666 \\
+HAC complete (cosine) & 0.141 & 0.314 & 0.320 & 0.062 & 0.115 & 179 \\
+HAC single (cosine) & 0.000 & 0.019 & 0.060 & -0.000 & 0.005 & 1981 \\
+K-means (same sample) & \textbf{0.324} & \textbf{0.558} & \textbf{0.571} & -- & -- & 295 \\
+\bottomrule
+\end{tabular}
+\end{table}

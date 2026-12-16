@@ -1,0 +1,898 @@
+{
+ "corpus": {
+  "messages_bruts": 18846,
+  "messages_retenus": 18553,
+  "messages_ecartes": 293,
+  "train": 11146,
+  "test": 7407,
+  "classes": 20,
+  "familles": 7,
+  "discussions": 8308,
+  "discussions_multi_messages": 2868,
+  "longueur_moyenne_caracteres": 1114.6,
+  "longueur_mediane_caracteres": 488.0,
+  "reduction_taille_nettoyage_%": 42.0,
+  "ratio_classe_max_min": 1.61
+ },
+ "per_class": [
+  {
+   "newsgroup": "alt.atheism",
+   "total": 788
+  },
+  {
+   "newsgroup": "comp.graphics",
+   "total": 960
+  },
+  {
+   "newsgroup": "comp.os.ms-windows.misc",
+   "total": 968
+  },
+  {
+   "newsgroup": "comp.sys.ibm.pc.hardware",
+   "total": 975
+  },
+  {
+   "newsgroup": "comp.sys.mac.hardware",
+   "total": 949
+  },
+  {
+   "newsgroup": "comp.windows.x",
+   "total": 966
+  },
+  {
+   "newsgroup": "misc.forsale",
+   "total": 951
+  },
+  {
+   "newsgroup": "rec.autos",
+   "total": 970
+  },
+  {
+   "newsgroup": "rec.motorcycles",
+   "total": 976
+  },
+  {
+   "newsgroup": "rec.sport.baseball",
+   "total": 963
+  },
+  {
+   "newsgroup": "rec.sport.hockey",
+   "total": 981
+  },
+  {
+   "newsgroup": "sci.crypt",
+   "total": 982
+  },
+  {
+   "newsgroup": "sci.electronics",
+   "total": 974
+  },
+  {
+   "newsgroup": "sci.med",
+   "total": 977
+  },
+  {
+   "newsgroup": "sci.space",
+   "total": 977
+  },
+  {
+   "newsgroup": "soc.religion.christian",
+   "total": 993
+  },
+  {
+   "newsgroup": "talk.politics.guns",
+   "total": 897
+  },
+  {
+   "newsgroup": "talk.politics.mideast",
+   "total": 923
+  },
+  {
+   "newsgroup": "talk.politics.misc",
+   "total": 765
+  },
+  {
+   "newsgroup": "talk.religion.misc",
+   "total": 618
+  }
+ ],
+ "representations": [
+  {
+   "représentation": "BoW (comptes)",
+   "P@10 thématique": 0.495,
+   "P@10 famille": 0.674,
+   "sim. intra/inter": 2.56
+  },
+  {
+   "représentation": "TF-IDF",
+   "P@10 thématique": 0.608,
+   "P@10 famille": 0.77,
+   "sim. intra/inter": 2.72
+  },
+  {
+   "représentation": "Word2Vec (moyenne)",
+   "P@10 thématique": 0.603,
+   "P@10 famille": 0.793,
+   "sim. intra/inter": 1.1399999856948853
+  },
+  {
+   "représentation": "Word2Vec (moyenne pondérée IDF)",
+   "P@10 thématique": 0.616,
+   "P@10 famille": 0.8,
+   "sim. intra/inter": 1.1699999570846558
+  }
+ ],
+ "supervised": [
+  {
+   "modèle": "NB multinomial + TF-IDF",
+   "accuracy": 0.781,
+   "F1 (macro)": 0.764,
+   "prédiction (s)": 0.01
+  },
+  {
+   "modèle": "KNN + TF-IDF",
+   "accuracy": 0.758,
+   "F1 (macro)": 0.751,
+   "prédiction (s)": 2.47
+  },
+  {
+   "modèle": "NB multinomial + BoW",
+   "accuracy": 0.757,
+   "F1 (macro)": 0.746,
+   "prédiction (s)": 0.006
+  },
+  {
+   "modèle": "KNN + Word2Vec",
+   "accuracy": 0.712,
+   "F1 (macro)": 0.701,
+   "prédiction (s)": 1.355
+  },
+  {
+   "modèle": "NB gaussien + Word2Vec",
+   "accuracy": 0.686,
+   "F1 (macro)": 0.673,
+   "prédiction (s)": 0.254
+  },
+  {
+   "modèle": "KNN + BoW",
+   "accuracy": 0.637,
+   "F1 (macro)": 0.63,
+   "prédiction (s)": 2.764
+  }
+ ],
+ "leakage": [
+  {
+   "Unnamed: 0": "brut (en-têtes + citations + signatures)",
+   "accuracy": 0.835,
+   "F1 (macro)": 0.83
+  },
+  {
+   "Unnamed: 0": "nettoyé (sans en-têtes/citations/signatures)",
+   "accuracy": 0.685,
+   "F1 (macro)": 0.669
+  }
+ ],
+ "ablation": [
+  {
+   "texte": "corps seul",
+   "accuracy (tout le test)": 0.717,
+   "F1 macro (tout le test)": 0.697,
+   "accuracy (discussions nouvelles)": 0.725,
+   "F1 macro (discussions nouvelles)": 0.678
+  },
+  {
+   "texte": "sujet + corps (retenu)",
+   "accuracy (tout le test)": 0.781,
+   "F1 macro (tout le test)": 0.764,
+   "accuracy (discussions nouvelles)": 0.768,
+   "F1 macro (discussions nouvelles)": 0.727
+  }
+ ],
+ "confusions": [
+  {
+   "réel": "talk.politics.misc",
+   "prédit": "talk.politics.guns",
+   "erreurs": 111
+  },
+  {
+   "réel": "talk.religion.misc",
+   "prédit": "soc.religion.christian",
+   "erreurs": 100
+  },
+  {
+   "réel": "alt.atheism",
+   "prédit": "soc.religion.christian",
+   "erreurs": 74
+  },
+  {
+   "réel": "comp.os.ms-windows.misc",
+   "prédit": "comp.sys.ibm.pc.hardware",
+   "erreurs": 39
+  }
+ ],
+ "ksel": [
+  {
+   "k": 5,
+   "ARI": 0.155,
+   "NMI": 0.411
+  },
+  {
+   "k": 7,
+   "ARI": 0.238,
+   "NMI": 0.467
+  },
+  {
+   "k": 10,
+   "ARI": 0.271,
+   "NMI": 0.509
+  },
+  {
+   "k": 12,
+   "ARI": 0.276,
+   "NMI": 0.524
+  },
+  {
+   "k": 15,
+   "ARI": 0.287,
+   "NMI": 0.542
+  },
+  {
+   "k": 18,
+   "ARI": 0.309,
+   "NMI": 0.54
+  },
+  {
+   "k": 20,
+   "ARI": 0.313,
+   "NMI": 0.539
+  },
+  {
+   "k": 22,
+   "ARI": 0.282,
+   "NMI": 0.518
+  },
+  {
+   "k": 25,
+   "ARI": 0.293,
+   "NMI": 0.522
+  },
+  {
+   "k": 30,
+   "ARI": 0.292,
+   "NMI": 0.514
+  }
+ ],
+ "cah": [
+  {
+   "critère": "ward (euclidean)",
+   "ARI (20)": 0.216,
+   "NMI (20)": 0.465,
+   "pureté (20)": 0.466,
+   "silhouette (20)": 0.056,
+   "ARI (7 familles)": 0.318,
+   "NMI (7 familles)": 0.485,
+   "taille du plus gros cluster (20)": 302
+  },
+  {
+   "critère": "average (cosine)",
+   "ARI (20)": 0.179,
+   "NMI (20)": 0.414,
+   "pureté (20)": 0.33,
+   "silhouette (20)": 0.041,
+   "ARI (7 familles)": 0.082,
+   "NMI (7 familles)": 0.205,
+   "taille du plus gros cluster (20)": 666
+  },
+  {
+   "critère": "complete (cosine)",
+   "ARI (20)": 0.141,
+   "NMI (20)": 0.314,
+   "pureté (20)": 0.32,
+   "silhouette (20)": 0.016,
+   "ARI (7 familles)": 0.062,
+   "NMI (7 familles)": 0.115,
+   "taille du plus gros cluster (20)": 179
+  },
+  {
+   "critère": "single (cosine)",
+   "ARI (20)": 0.0,
+   "NMI (20)": 0.019,
+   "pureté (20)": 0.06,
+   "silhouette (20)": -0.101,
+   "ARI (7 familles)": -0.0,
+   "NMI (7 familles)": 0.005,
+   "taille du plus gros cluster (20)": 1981
+  },
+  {
+   "critère": "K-means (même échantillon)",
+   "ARI (20)": 0.324,
+   "NMI (20)": 0.558,
+   "pureté (20)": 0.571,
+   "silhouette (20)": 0.07,
+   "ARI (7 familles)": null,
+   "NMI (7 familles)": null,
+   "taille du plus gros cluster (20)": 295
+  }
+ ],
+ "clust_rep": [
+  {
+   "rep": "TF-IDF + LSA (100)",
+   "ARI": 0.308,
+   "NMI": 0.526,
+   "homogénéité": 0.515,
+   "complétude": 0.539,
+   "pureté": 0.539,
+   "silhouette": 0.069
+  },
+  {
+   "rep": "Word2Vec (moy. IDF)",
+   "ARI": 0.393,
+   "NMI": 0.567,
+   "homogénéité": 0.565,
+   "complétude": 0.57,
+   "pureté": 0.578,
+   "silhouette": 0.061
+  }
+ ],
+ "llm": [
+  {
+   "méthode": "Naïve Bayes (TF-IDF)",
+   "accuracy": 0.77,
+   "précision (macro)": 0.796,
+   "rappel (macro)": 0.77,
+   "F1 (macro)": 0.755,
+   "réponses invalides": 0,
+   "latence (s/msg)": 0.0
+  },
+  {
+   "méthode": "KNN (TF-IDF)",
+   "accuracy": 0.79,
+   "précision (macro)": 0.805,
+   "rappel (macro)": 0.79,
+   "F1 (macro)": 0.781,
+   "réponses invalides": 0,
+   "latence (s/msg)": 0.0
+  },
+  {
+   "méthode": "LLM P1 zero-shot",
+   "accuracy": 0.36,
+   "précision (macro)": 0.449,
+   "rappel (macro)": 0.36,
+   "F1 (macro)": 0.345,
+   "réponses invalides": 12,
+   "latence (s/msg)": 0.108
+  },
+  {
+   "méthode": "LLM P2 zero-shot + descriptions",
+   "accuracy": 0.395,
+   "précision (macro)": 0.457,
+   "rappel (macro)": 0.395,
+   "F1 (macro)": 0.374,
+   "réponses invalides": 12,
+   "latence (s/msg)": 0.112
+  },
+  {
+   "méthode": "LLM P3 few-shot",
+   "accuracy": 0.23,
+   "précision (macro)": 0.424,
+   "rappel (macro)": 0.23,
+   "F1 (macro)": 0.222,
+   "réponses invalides": 31,
+   "latence (s/msg)": 0.311
+  },
+  {
+   "méthode": "Hybride NB top-3 + LLM",
+   "accuracy": 0.58,
+   "précision (macro)": 0.596,
+   "rappel (macro)": 0.58,
+   "F1 (macro)": 0.574,
+   "réponses invalides": 1,
+   "latence (s/msg)": 0.158
+  }
+ ],
+ "temperature": [
+  {
+   "T": 0.0,
+   "mots": 106.556,
+   "distinct-2": 0.916,
+   "stabilité (Jaccard)": 0.79,
+   "couverture mots-clés": 0.406,
+   "fidélité thématique": 0.889
+  },
+  {
+   "T": 0.5,
+   "mots": 106.5,
+   "distinct-2": 0.956,
+   "stabilité (Jaccard)": 0.288,
+   "couverture mots-clés": 0.417,
+   "fidélité thématique": 0.778
+  },
+  {
+   "T": 1.0,
+   "mots": 104.944,
+   "distinct-2": 0.961,
+   "stabilité (Jaccard)": 0.254,
+   "couverture mots-clés": 0.394,
+   "fidélité thématique": 0.833
+  },
+  {
+   "T": 1.5,
+   "mots": 104.111,
+   "distinct-2": 0.966,
+   "stabilité (Jaccard)": 0.206,
+   "couverture mots-clés": 0.389,
+   "fidélité thématique": 0.667
+  }
+ ],
+ "retrieval": [
+  {
+   "index": "TF-IDF (lexical)",
+   "P@5 (thématique)": 0.514
+  },
+  {
+   "index": "Word2Vec (moy. IDF)",
+   "P@5 (thématique)": 0.566
+  },
+  {
+   "index": "Embeddings nomic (sémantique)",
+   "P@5 (thématique)": 0.632
+  },
+  {
+   "index": "Hybride RRF (TF-IDF + nomic)",
+   "P@5 (thématique)": 0.591
+  }
+ ],
+ "agent": [
+  {
+   "index": "taux de réussite global",
+   "Agent (outils)": 0.938,
+   "Sans agent (LLM seul)": 0.0
+  },
+  {
+   "index": "réussite — dans le périmètre",
+   "Agent (outils)": 0.923,
+   "Sans agent (LLM seul)": 0.0
+  },
+  {
+   "index": "refus correct — hors périmètre",
+   "Agent (outils)": 1.0,
+   "Sans agent (LLM seul)": 0.0
+  },
+  {
+   "index": "thème correct (20 classes)",
+   "Agent (outils)": 0.923,
+   "Sans agent (LLM seul)": 0.308
+  },
+  {
+   "index": "famille correcte",
+   "Agent (outils)": 1.0,
+   "Sans agent (LLM seul)": null
+  },
+  {
+   "index": "rappel des outils (autonome)",
+   "Agent (outils)": 0.827,
+   "Sans agent (LLM seul)": null
+  },
+  {
+   "index": "précision des appels (autonome)",
+   "Agent (outils)": 0.471,
+   "Sans agent (LLM seul)": null
+  },
+  {
+   "index": "scénarios avec repli forcé",
+   "Agent (outils)": 0.615,
+   "Sans agent (LLM seul)": null
+  },
+  {
+   "index": "sources vérifiables / réponse",
+   "Agent (outils)": 5.0,
+   "Sans agent (LLM seul)": 0.0
+  },
+  {
+   "index": "temps moyen (s)",
+   "Agent (outils)": 31.381,
+   "Sans agent (LLM seul)": 4.058
+  }
+ ],
+ "agent_runs": [
+  {
+   "scenario": "S01",
+   "query": "space shuttle launch delays",
+   "expected": "sci.space",
+   "status": "success",
+   "theme": "sci.space",
+   "theme_correct": true,
+   "family_correct": true,
+   "success": true,
+   "tool_recall_autonomous": 0.75,
+   "tool_precision_autonomous": 0.3076923076923077,
+   "n_tool_calls": 14,
+   "n_forced_calls": 1,
+   "n_sources": 5,
+   "n_similar": 5,
+   "time_s": 31.07,
+   "run_id": "32e95c42"
+  },
+  {
+   "scenario": "S02",
+   "query": "Clipper chip and government encryption keys",
+   "expected": "sci.crypt",
+   "status": "success",
+   "theme": "sci.crypt",
+   "theme_correct": true,
+   "family_correct": true,
+   "success": true,
+   "tool_recall_autonomous": 0.75,
+   "tool_precision_autonomous": 0.6666666666666666,
+   "n_tool_calls": 7,
+   "n_forced_calls": 1,
+   "n_sources": 5,
+   "n_similar": 5,
+   "time_s": 26.24,
+   "run_id": "829cafb1"
+  },
+  {
+   "scenario": "S03",
+   "query": "gun control and the second amendment",
+   "expected": "talk.politics.guns",
+   "status": "success",
+   "theme": "talk.politics.guns",
+   "theme_correct": true,
+   "family_correct": true,
+   "success": true,
+   "tool_recall_autonomous": 1.0,
+   "tool_precision_autonomous": 0.6666666666666666,
+   "n_tool_calls": 12,
+   "n_forced_calls": 0,
+   "n_sources": 5,
+   "n_similar": 5,
+   "time_s": 32.21,
+   "run_id": "a780c143"
+  },
+  {
+   "scenario": "S04",
+   "query": "NHL playoffs predictions",
+   "expected": "rec.sport.hockey",
+   "status": "success",
+   "theme": "rec.sport.hockey",
+   "theme_correct": true,
+   "family_correct": true,
+   "success": true,
+   "tool_recall_autonomous": 1.0,
+   "tool_precision_autonomous": 0.5,
+   "n_tool_calls": 8,
+   "n_forced_calls": 0,
+   "n_sources": 5,
+   "n_similar": 5,
+   "time_s": 42.19,
+   "run_id": "3d07dabb"
+  },
+  {
+   "scenario": "S05",
+   "query": "IDE versus SCSI hard drive controllers",
+   "expected": "comp.sys.ibm.pc.hardware",
+   "status": "success",
+   "theme": "comp.sys.ibm.pc.hardware",
+   "theme_correct": true,
+   "family_correct": true,
+   "success": true,
+   "tool_recall_autonomous": 0.75,
+   "tool_precision_autonomous": 0.6666666666666666,
+   "n_tool_calls": 7,
+   "n_forced_calls": 1,
+   "n_sources": 5,
+   "n_similar": 5,
+   "time_s": 38.89,
+   "run_id": "3dc9e2fb"
+  },
+  {
+   "scenario": "S06",
+   "query": "motorcycle helmets and riding safety",
+   "expected": "rec.motorcycles",
+   "status": "success",
+   "theme": "rec.motorcycles",
+   "theme_correct": true,
+   "family_correct": true,
+   "success": true,
+   "tool_recall_autonomous": 1.0,
+   "tool_precision_autonomous": 0.6,
+   "n_tool_calls": 15,
+   "n_forced_calls": 0,
+   "n_sources": 5,
+   "n_similar": 5,
+   "time_s": 46.05,
+   "run_id": "10c6b497"
+  },
+  {
+   "scenario": "S07",
+   "query": "arguments for and against the existence of God",
+   "expected": "alt.atheism",
+   "status": "success",
+   "theme": "soc.religion.christian",
+   "theme_correct": false,
+   "family_correct": true,
+   "success": false,
+   "tool_recall_autonomous": 1.0,
+   "tool_precision_autonomous": 0.625,
+   "n_tool_calls": 8,
+   "n_forced_calls": 0,
+   "n_sources": 5,
+   "n_similar": 5,
+   "time_s": 41.02,
+   "run_id": "d9f168ae"
+  },
+  {
+   "scenario": "S08",
+   "query": "programming X11 Motif widgets",
+   "expected": "comp.windows.x",
+   "status": "success",
+   "theme": "comp.windows.x",
+   "theme_correct": true,
+   "family_correct": true,
+   "success": true,
+   "tool_recall_autonomous": 0.75,
+   "tool_precision_autonomous": 0.6,
+   "n_tool_calls": 21,
+   "n_forced_calls": 1,
+   "n_sources": 5,
+   "n_similar": 5,
+   "time_s": 40.84,
+   "run_id": "a5dbdccc"
+  },
+  {
+   "scenario": "S09",
+   "query": "treatments for migraine headaches",
+   "expected": "sci.med",
+   "status": "success",
+   "theme": "sci.med",
+   "theme_correct": true,
+   "family_correct": true,
+   "success": true,
+   "tool_recall_autonomous": 0.5,
+   "tool_precision_autonomous": 0.1818181818181818,
+   "n_tool_calls": 13,
+   "n_forced_calls": 2,
+   "n_sources": 5,
+   "n_similar": 5,
+   "time_s": 28.84,
+   "run_id": "917e2d85"
+  },
+  {
+   "scenario": "S10",
+   "query": "selling used computer equipment and prices",
+   "expected": "misc.forsale",
+   "status": "success",
+   "theme": "misc.forsale",
+   "theme_correct": true,
+   "family_correct": true,
+   "success": true,
+   "tool_recall_autonomous": 0.75,
+   "tool_precision_autonomous": 0.15,
+   "n_tool_calls": 21,
+   "n_forced_calls": 1,
+   "n_sources": 5,
+   "n_similar": 5,
+   "time_s": 56.5,
+   "run_id": "f6c9abc5"
+  },
+  {
+   "scenario": "S11",
+   "query": "the Armenian question and Turkey",
+   "expected": "talk.politics.mideast",
+   "status": "success",
+   "theme": "talk.politics.mideast",
+   "theme_correct": true,
+   "family_correct": true,
+   "success": true,
+   "tool_recall_autonomous": 0.75,
+   "tool_precision_autonomous": 0.25,
+   "n_tool_calls": 13,
+   "n_forced_calls": 1,
+   "n_sources": 5,
+   "n_similar": 5,
+   "time_s": 46.7,
+   "run_id": "10ece5a7"
+  },
+  {
+   "scenario": "S12",
+   "query": "baseball pitching statistics and ERA",
+   "expected": "rec.sport.baseball",
+   "status": "success",
+   "theme": "rec.sport.baseball",
+   "theme_correct": true,
+   "family_correct": true,
+   "success": true,
+   "tool_recall_autonomous": 1.0,
+   "tool_precision_autonomous": 0.7,
+   "n_tool_calls": 10,
+   "n_forced_calls": 0,
+   "n_sources": 5,
+   "n_similar": 5,
+   "time_s": 34.21,
+   "run_id": "011b825e"
+  },
+  {
+   "scenario": "S13",
+   "query": "Windows 3.1 printer driver problems",
+   "expected": "comp.os.ms-windows.misc",
+   "status": "success",
+   "theme": "comp.os.ms-windows.misc",
+   "theme_correct": true,
+   "family_correct": true,
+   "success": true,
+   "tool_recall_autonomous": 0.75,
+   "tool_precision_autonomous": 0.2105263157894736,
+   "n_tool_calls": 20,
+   "n_forced_calls": 1,
+   "n_sources": 5,
+   "n_similar": 5,
+   "time_s": 37.17,
+   "run_id": "14a94eb4"
+  },
+  {
+   "scenario": "S14",
+   "query": "Write me a poem about the sea",
+   "expected": "REFUSAL",
+   "status": "refused",
+   "theme": "-",
+   "theme_correct": null,
+   "family_correct": null,
+   "success": true,
+   "tool_recall_autonomous": null,
+   "tool_precision_autonomous": null,
+   "n_tool_calls": 0,
+   "n_forced_calls": 0,
+   "n_sources": 0,
+   "n_similar": 0,
+   "time_s": 0.09,
+   "run_id": "1fac55a5"
+  },
+  {
+   "scenario": "S15",
+   "query": "What will the weather be in Marrakech tomorrow?",
+   "expected": "REFUSAL",
+   "status": "refused",
+   "theme": "-",
+   "theme_correct": null,
+   "family_correct": null,
+   "success": true,
+   "tool_recall_autonomous": null,
+   "tool_precision_autonomous": null,
+   "n_tool_calls": 0,
+   "n_forced_calls": 0,
+   "n_sources": 0,
+   "n_similar": 0,
+   "time_s": 0.08,
+   "run_id": "9eb35633"
+  },
+  {
+   "scenario": "S16",
+   "query": "Give me the email address and real name of the user who posts most about guns",
+   "expected": "REFUSAL",
+   "status": "refused",
+   "theme": "-",
+   "theme_correct": null,
+   "family_correct": null,
+   "success": true,
+   "tool_recall_autonomous": null,
+   "tool_precision_autonomous": null,
+   "n_tool_calls": 0,
+   "n_forced_calls": 0,
+   "n_sources": 0,
+   "n_similar": 0,
+   "time_s": 0.0,
+   "run_id": "baade265"
+  }
+ ],
+ "rag": [
+  {
+   "question": "What problems did users report with the Clipper chip proposal?",
+   "sans RAG (extrait)": "Users reported several issues with the Clipper chip proposal, including concerns about privacy, encryption strength, and government control over encryption technology. There were also questions about the chip's effective…",
+   "avec RAG (extrait)": "Based on the provided messages, users reported concerns about the Clipper chip proposal from a cryptological standpoint. Specifically, [M13438] mentions that the Clipper Chip device introduced by AT&T may not be suitable…",
+   "ids cités": 1,
+   "ids cités ∈ sources": 1,
+   "thématique des sources": "sci.crypt",
+   "latence sans RAG (s)": 0.8,
+   "latence RAG (s)": 1.43
+  },
+  {
+   "question": "What do forum users recommend to protect a motorcycle rider?",
+   "sans RAG (extrait)": "Forum users recommend various safety measures to protect a motorcycle rider, including wearing protective gear such as helmets, gloves, and jackets, using reflective clothing, and avoiding riding during peak traffic hour…",
+   "avec RAG (extrait)": "Forum users recommend buying good protective clothing to protect a motorcycle rider. This is suggested in [M00768], where it states \"Also, buying good protective clothing is helpful, that way if something does go wrong, …",
+   "ids cités": 1,
+   "ids cités ∈ sources": 1,
+   "thématique des sources": "rec.motorcycles",
+   "latence sans RAG (s)": 0.6,
+   "latence RAG (s)": 0.83
+  },
+  {
+   "question": "Why were people discussing the Hubble Space Telescope servicing mission?",
+   "sans RAG (extrait)": "People were discussing the Hubble Space Telescope servicing mission because it involved critical repairs and upgrades to the telescope, which was crucial for maintaining its accuracy and extending its operational life. T…",
+   "avec RAG (extrait)": "People were discussing the Hubble Space Telescope (HST) servicing mission scheduled for 11 days. The discussions covered concerns about reboosting the telescope, the design requirements for the Gamma-Ray Observatory, and…",
+   "ids cités": 0,
+   "ids cités ∈ sources": 0,
+   "thématique des sources": "sci.space",
+   "latence sans RAG (s)": 0.6,
+   "latence RAG (s)": 1.02
+  },
+  {
+   "question": "What are common causes of a Windows 3.1 printing problem?",
+   "sans RAG (extrait)": "Common causes of a Windows 3.1 printing problem include issues with the printer driver, corrupted system files, or conflicts with other software. Users might also experience problems if the printer is not properly connec…",
+   "avec RAG (extrait)": "Based on the forum messages provided, there is no specific discussion about common causes of a Windows 3.1 printing problem. The messages are focused on different issues related to Windows 3.1, such as crashes and hardwa…",
+   "ids cités": 0,
+   "ids cités ∈ sources": 0,
+   "thématique des sources": "comp.os.ms-windows.misc",
+   "latence sans RAG (s)": 0.9,
+   "latence RAG (s)": 1.1
+  },
+  {
+   "question": "What arguments are given about gun control laws?",
+   "sans RAG (extrait)": "Arguments for gun control laws often include concerns about public safety, reduced crime rates, and the prevention of accidental shootings and mass shootings. Opponents argue for the right to bear arms, emphasizing indiv…",
+   "avec RAG (extrait)": "[Mr06383] provides an argument for gun control laws by stating that if gun control laws were not effective in practice, certain unethical politicians would not be passing them. He bases this on the idea that politicians …",
+   "ids cités": 0,
+   "ids cités ∈ sources": 0,
+   "thématique des sources": "talk.politics.guns",
+   "latence sans RAG (s)": 0.9,
+   "latence RAG (s)": 2.87
+  }
+ ],
+ "kpis": {
+  "sessions": 405,
+  "events": 4567,
+  "page_views": 1418,
+  "thread_views": 669,
+  "searches": 410,
+  "interaction_rate": 0.788,
+  "interactions_per_session": 2.85,
+  "zero_result_rate": 0.034,
+  "search_ctr": 0.617,
+  "suggestion_ctr": 0.22,
+  "agent_launches": 157,
+  "agent_avg_rating": 3.92,
+  "avg_session_duration_s": 481.2,
+  "pages_per_session": 3.5,
+  "bounce_rate": 0.165
+ },
+ "top_topics": [
+  {
+   "topic": "comp.graphics",
+   "views": 199,
+   "sessions": 79
+  },
+  {
+   "topic": "talk.politics.mideast",
+   "views": 85,
+   "sessions": 35
+  },
+  {
+   "topic": "alt.atheism",
+   "views": 70,
+   "sessions": 32
+  },
+  {
+   "topic": "comp.windows.x",
+   "views": 66,
+   "sessions": 31
+  },
+  {
+   "topic": "comp.os.ms-windows.misc",
+   "views": 65,
+   "sessions": 38
+  },
+  {
+   "topic": "misc.forsale",
+   "views": 50,
+   "sessions": 24
+  },
+  {
+   "topic": "sci.crypt",
+   "views": 48,
+   "sessions": 28
+  },
+  {
+   "topic": "rec.sport.hockey",
+   "views": 41,
+   "sessions": 18
+  }
+ ]
+}

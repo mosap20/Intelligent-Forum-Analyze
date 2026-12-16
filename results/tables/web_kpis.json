@@ -1,0 +1,17 @@
+{
+  "sessions": 405,
+  "events": 4567,
+  "page_views": 1418,
+  "thread_views": 669,
+  "searches": 410,
+  "interaction_rate": 0.788,
+  "interactions_per_session": 2.85,
+  "zero_result_rate": 0.034,
+  "search_ctr": 0.617,
+  "suggestion_ctr": 0.22,
+  "agent_launches": 157,
+  "agent_avg_rating": 3.92,
+  "avg_session_duration_s": 481.2,
+  "pages_per_session": 3.5,
+  "bounce_rate": 0.165
+}

@@ -1,0 +1,3 @@
+,accuracy,F1 (macro)
+brut (en-têtes + citations + signatures),0.835,0.83
+nettoyé (sans en-têtes/citations/signatures),0.685,0.669

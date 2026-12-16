@@ -1,0 +1,5 @@
+,P@5 (thématique)
+TF-IDF (lexical),0.514
+Word2Vec (moy. IDF),0.566
+Embeddings nomic (sémantique),0.632
+Hybride RRF (TF-IDF + nomic),0.591

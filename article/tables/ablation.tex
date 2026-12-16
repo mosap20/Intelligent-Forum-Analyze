@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Control experiments with Multinomial NB + TF-IDF. Top: information leakage through headers, quotes and signatures (standard scikit-learn text). Bottom: contribution of the thread subject, on the whole test set and on test messages whose thread has no training message.}
+\label{tab:ablation}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Text version (scikit-learn loader)} & \textbf{Accuracy} & \textbf{F1} \\
+\midrule
+raw (headers + quotes + signatures) & 0.835 & 0.830 \\
+cleaned (headers, quotes, signatures removed) & 0.685 & 0.669 \\
+\bottomrule
+\end{tabular}
+\\[6pt]
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Input text} & \textbf{Acc. (all)} & \textbf{F1 (all)} & \textbf{Acc. (new threads)} & \textbf{F1 (new threads)} \\
+\midrule
+body only & 0.717 & 0.697 & 0.725 & 0.678 \\
+subject + body (used) & 0.781 & 0.764 & 0.768 & 0.727 \\
+\bottomrule
+\end{tabular}
+\end{table}

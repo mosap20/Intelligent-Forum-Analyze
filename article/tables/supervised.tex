@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Supervised classification on the test set (7,407 messages, 20 classes; macro-averaged precision, recall and F1; hyper-parameters tuned by 5-fold cross-validation on the training set).}
+\label{tab:supervised}
+\begin{tabular}{llrrrrr}
+\toprule
+\textbf{Model} & \textbf{Best hyper-parameter} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Pred. time (s)} \\
+\midrule
+Multinomial NB + TF-IDF & alpha: 0.1 & \textbf{0.781} & \textbf{0.781} & \textbf{0.766} & \textbf{0.764} & 0.010 \\
+KNN + TF-IDF & n\_neighbors: 10 & 0.758 & 0.756 & 0.750 & 0.751 & 2.470 \\
+Multinomial NB + BoW & alpha: 0.1 & 0.757 & 0.751 & 0.746 & 0.746 & 0.006 \\
+KNN + Word2Vec & n\_neighbors: 5 & 0.712 & 0.708 & 0.701 & 0.701 & 1.355 \\
+Gaussian NB + Word2Vec & var\_smoothing: 0.001 & 0.686 & 0.682 & 0.673 & 0.673 & 0.254 \\
+KNN + BoW & n\_neighbors: 5 & 0.637 & 0.638 & 0.629 & 0.630 & 2.764 \\
+\bottomrule
+\end{tabular}
+\end{table}

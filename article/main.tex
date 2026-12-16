@@ -1,0 +1,466 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2cm,columnsep=0.7cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\setlist{nosep,leftmargin=*}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{figures/}}
+
+% Bloc à compléter par le groupe (à supprimer une fois rempli)
+\newcommand{\todo}[1]{\colorbox{yellow!40}{\parbox{\linewidth}{\footnotesize\textbf{TODO (group):} #1}}}
+
+\title{\textbf{Intelligent Forum Analyzer: Combining Classical Text Mining, a Local Large Language Model and a Tool-Using Agent for the Exploration of Online Discussions}}
+\author{Hajar Elasi \and Ali Drissi \and Mossaab Sadki\\[2pt]
+\small IRSI 3 --- NLP \& Web Analytics, Faculty of Sciences and Techniques, Cadi Ayyad University, Marrakech, Morocco\\
+\small Supervisor: Dr. Zineb Bousbaa}
+\date{2026--2027}
+
+\begin{document}
+\twocolumn[
+\begin{@twocolumnfalse}
+\maketitle
+\begin{abstract}
+Online forums accumulate large volumes of unstructured discussions that are hard to organise and explore.
+This paper presents \emph{Intelligent Forum Analyzer}, a web platform built on the 20 Newsgroups corpus that
+integrates in a single pipeline (i) NLP preprocessing, keyword extraction and vector representations (BoW, TF-IDF,
+Word2Vec), (ii) supervised classification (Naive Bayes, KNN) and unsupervised topic discovery (K-means,
+hierarchical clustering), (iii) a locally served large language model (Qwen2.5-3B through Ollama) used for
+prompt-based classification, summarisation, retrieval-augmented generation (RAG) and a tool-using agent that
+retrieves, classifies, summarises and recommends discussions, and (iv) a Web Analytics layer that logs navigation
+events and computes usage KPIs. With leakage-free preprocessing, Multinomial Naive Bayes on TF-IDF reaches
+an accuracy of 0.781 (macro-F1 0.764) over 20 classes and outperforms KNN (0.758). K-means with $k=20$ recovers
+the topics with an ARI of up to 0.39 (Word2Vec document vectors) and reveals sub-topics absent from the labels. Prompt-based classification with the 3B model stays well below the classical classifiers
+(0.36--0.58 accuracy on a 200-message sample), whereas the tool-using agent succeeds in 15 of 16 test scenarios and
+identifies the right topic in 92\% of in-scope requests, against 31\% for the same LLM without tools.
+The results show that classical models remain the most accurate and cheapest components for topic
+assignment, while the LLM is most useful when it is grounded by these components through tools.
+\end{abstract}
+\noindent\textbf{Keywords:} 20 Newsgroups; text classification; topic discovery; document clustering;
+discussion summarization; large language model; retrieval-augmented generation; LLM agent; web analytics.
+\vspace{0.6cm}
+\end{@twocolumnfalse}
+]
+
+% =====================================================================
+\section{Introduction}
+Discussion forums, mailing lists and community Q\&A sites are among the oldest and richest sources of
+user-generated text. Their content is organised by threads and loosely by topic, but users looking for
+information face three recurrent problems: messages are often posted in the wrong place, the same subject is
+scattered over many threads, and long threads are tedious to read. Automatically \emph{organising} (assigning a
+topic, grouping similar discussions) and \emph{exploring} (searching, summarising, recommending neighbouring
+discussions) forum content is therefore a classical yet still relevant text-mining problem.
+
+Two families of methods can address it. Classical text mining (bag-of-words representations, Naive Bayes, KNN,
+K-means) is fast, interpretable and requires little computing power. Large language models (LLMs) can classify
+without training data, summarise and converse, but they are slower, may produce invalid or hallucinated outputs,
+and are rarely evaluated against well-tuned classical baselines on the same data. Recently, LLM \emph{agents},
+which decide which tools to call to reach a goal, have been proposed to combine both worlds~\cite{yao2023react},
+but their reliability for small, locally served models is an open question.
+
+\textbf{Objectives.} This project builds and evaluates an end-to-end platform for exploring thematic discussions
+on the 20 Newsgroups corpus~\cite{lang1995newsweeder}, integrating the four chapters of the module: NLP,
+text mining, LLMs, and Web Analytics.
+
+\textbf{Contributions.}
+\begin{itemize}
+\item a leakage-free preprocessing pipeline with anonymisation and reconstruction of 8,308 discussions (threads),
+  with control experiments that quantify the effect of headers and of thread subjects;
+\item a systematic comparison of BoW, TF-IDF and Word2Vec for similarity, Naive Bayes vs KNN for
+  classification, and K-means vs hierarchical clustering for topic discovery;
+\item a comparison of classical, LLM-based (three prompting strategies) and hybrid classification with a local
+  LLM, a temperature study for summarisation, and a retrieval comparison for RAG;
+\item a tool-using agent with guardrails, execution logs and anti-hallucination constraints, evaluated on 16
+  scenarios against the same LLM without tools;
+\item a Streamlit application with event tracking and a Web Analytics dashboard.
+\end{itemize}
+
+The paper is organised as follows: Section~\ref{sec:sota} reviews the literature, Section~\ref{sec:exp}
+describes the experimental study, Section~\ref{sec:res} presents and discusses the results, and
+Section~\ref{sec:conc} concludes.
+
+% =====================================================================
+\section{State of the Art}\label{sec:sota}
+\todo{This section must be written by the group from the 20 Q1--Q3 articles (assignment, Steps 1--4 and the
+AI-use policy). Use \texttt{state\_of\_the\_art/grille\_extraction.xlsx} and \texttt{requete\_recherche.md}. Do
+not paste summaries one after the other: compare the articles variable by variable inside each category.}
+
+\subsection{Search methodology}
+\todo{Keyword table (4 axes: task, data, methods, application, with English synonyms), the final Boolean query,
+databases queried, date filters (2022--2026, extended to 2017 if needed), and the selection flow: $N$ records
+found $\rightarrow$ $N$ screened $\rightarrow$ $N$ excluded (with reasons) $\rightarrow$ 20 retained. Quartiles
+checked in SJR.}
+
+\subsection{Classical approaches to text classification}
+\todo{Objectives, corpora, algorithms (NB, KNN, SVM, TF-IDF/BoW), reported performances (in particular on
+20 Newsgroups, stating whether headers were removed), innovations and limitations of the articles of this
+category.}
+
+\subsection{Document clustering and topic discovery}
+\todo{K-means, hierarchical clustering, topic models (LDA, BERTopic...), embeddings; evaluation measures used
+(NMI, ARI, purity, coherence).}
+
+\subsection{Large language models for classification, summarisation, RAG and agents}
+\todo{Zero/few-shot classification with LLMs vs fine-tuned or classical models; thread and conversation
+summarisation; retrieval-augmented generation~\cite{lewis2020rag}; tool-using agents~\cite{yao2023react}.}
+
+\subsection{Comparative table and research gaps}
+\todo{Table with the 20 articles (reference, year, quartile, corpus, methods, best result, limitation), then a
+paragraph on the gaps of the literature that justify this work, e.g. (only if confirmed by your readings):
+few studies integrate classification, clustering, LLMs and usage analytics in one platform; agent evaluations
+with small local models are rare; many results on 20 Newsgroups are reported on unclean versions.}
+
+% =====================================================================
+\section{Experimental Study}\label{sec:exp}
+
+\subsection{Corpus}
+We use the \emph{bydate} version of 20 Newsgroups~\cite{lang1995newsweeder} distributed with
+scikit-learn~\cite{pedregosa2011sklearn}: English Usenet messages posted in 20 newsgroups (classes), which we
+also group into 7 families (Computing, Science, Politics, Religion, Sport, Recreation, For-sale). The split is
+chronological (older messages for training). Table~\ref{tab:corpus} summarises the corpus; classes are almost
+balanced (Fig.~\ref{fig:classes}).
+
+\input{tables/corpus}
+
+\textbf{Cleaning and anonymisation.} Headers, quoted replies (lines starting with ``\texttt{>}'') and signatures
+are removed, because they carry direct cues about the newsgroup (Section~\ref{sec:res-sup} quantifies this
+leakage). The thread subject is kept as the title of the discussion. E-mail addresses, URLs and phone numbers
+are masked and authors are discarded. Binary (uuencoded) lines and messages shorter than 30 characters after
+cleaning are removed (293 messages).
+
+\textbf{Discussions.} The corpus has no explicit thread identifiers; a discussion is defined as the set of
+messages of a newsgroup sharing the same normalised subject (without ``Re:'' prefixes), which yields 8,308
+discussions, 2,868 of which contain at least two messages.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{01_class_distribution.png}
+\caption{Number of messages per newsgroup (train/test).}
+\label{fig:classes}
+\end{figure}
+
+\subsection{NLP preprocessing and representations}
+Each message (subject + body) is lower-cased, digits and punctuation are removed, it is tokenised, English and
+forum-specific stop words are removed (NLTK~\cite{bird2009nltk}), and tokens are lemmatised with WordNet (noun
+then verb). Lemmatisation reduces the vocabulary by 19.3\% (from 63,174 to 50,980 types) and stop-word removal
+halves the number of tokens.
+
+Three representations are compared: \emph{BoW} counts and \emph{TF-IDF} with sublinear term frequency
+(\texttt{min\_df}=3, \texttt{max\_df}=0.5, at most 40,000 terms, fitted on the training set), and
+\emph{Word2Vec}~\cite{mikolov2013word2vec} (skip-gram, 200 dimensions, window 5, 15 epochs, Gensim~\cite{rehurek2010gensim})
+where a document is the mean, optionally IDF-weighted, of its word vectors. Keywords are extracted per message
+(highest TF-IDF weights) and per topic (mean TF-IDF and $\chi^2$). Similarity is the cosine.
+
+\subsection{Text mining models and protocol}
+\textbf{Supervised.} Multinomial Naive Bayes (BoW, TF-IDF), Gaussian Naive Bayes (Word2Vec) and KNN with cosine
+distance and distance weighting (all representations). The smoothing $\alpha$ and the number of neighbours $k$
+are tuned by stratified 5-fold cross-validation on the training set (macro-F1); models are then evaluated once
+on the test set with accuracy, macro precision, recall, F1 and confusion matrices.
+
+\textbf{Unsupervised.} TF-IDF vectors are reduced by LSA (truncated SVD, 100 dimensions) and L2-normalised.
+K-means is run for $k\in[5,30]$; hierarchical agglomerative clustering (HAC) with Ward, average, complete and
+single linkage is run on a stratified sample of 2,000 messages (100 per class), since HAC is quadratic in
+memory. Labels are only used for evaluation: adjusted Rand index (ARI), normalised mutual information (NMI),
+homogeneity, completeness, purity; silhouette is reported as an internal criterion.
+
+\subsection{LLM approach}
+All LLM components run locally with Ollama (no data leaves the machine) using \textbf{Qwen2.5-3B-Instruct}~\cite{qwen2025}
+and \textbf{nomic-embed-text}~\cite{nussbaum2024nomic} embeddings.
+\begin{itemize}
+\item \emph{Specialised assistant}: a system prompt defines the role (forum exploration), concise factual answers
+and refusal of out-of-scope requests.
+\item \emph{Classification prompts} (temperature 0): P1 zero-shot with the list of labels; P2 zero-shot with a one-line
+description of each label; P3 few-shot with one short training example per class; and a \emph{hybrid} approach
+where Naive Bayes proposes its top-3 newsgroups and the LLM chooses among them. Free-text answers are mapped to
+labels by exact then fuzzy matching; unmatched answers count as errors.
+\item \emph{Temperature study}: summaries of 6 threads (4+ messages) generated at $T\in\{0, 0.5, 1.0, 1.5\}$ with 3
+seeds each.
+\item \emph{RAG}: the 18,553 messages are embedded (subject + first 1,200 characters); retrieval is exact cosine
+search over a NumPy matrix\footnote{ChromaDB was first used but crashed (segmentation fault) while indexing the full
+corpus on Windows; an exact flat index is equivalent for 18.5k vectors and answers in a few milliseconds.}. The
+LLM answers using only the top-5 messages and must cite their identifiers~\cite{lewis2020rag}.
+\end{itemize}
+
+\subsection{Discussion-synthesis agent}
+Given a topic, the agent must retrieve relevant messages, identify the theme, summarise and propose
+neighbouring discussions. It is implemented with LangChain tool calling (\texttt{ChatOllama.bind\_tools}) and
+five tools built from the project: \texttt{search\_messages} (hybrid lexical TF-IDF + dense retrieval fused by
+reciprocal rank fusion~\cite{cormack2009rrf}), \texttt{classify\_topic} (the Naive Bayes/KNN classifiers),
+\texttt{summarize\_messages} (LLM), \texttt{find\_similar\_discussions} (TF-IDF thread similarity) and
+\texttt{get\_topic\_overview} (corpus statistics). Execution follows five steps:
+(1) \emph{guardrails}: rules reject requests for personal data or decisions about people, and an LLM gatekeeper rejects
+out-of-scope requests; (2) \emph{planning}: the LLM writes a short plan; (3) \emph{action}: the LLM chooses tools and
+arguments in a loop (max.\ 8 steps); (4) \emph{verification}: the executor checks that every required result was
+produced and only accepts message/thread identifiers actually returned by the search of the same run
+(anti-hallucination); missing steps are requested again from the LLM and, as a last resort, executed by the
+executor (logged as \emph{forced}); (5) \emph{final answer}: a structured, sourced analysis sheet. Every step and
+tool call (arguments, output, duration, autonomous or forced) is logged in JSON.
+
+\textbf{Evaluation.} 16 scenarios: 13 in-scope topics with an expected newsgroup and 3 requests to refuse
+(creative writing, real-time information, personal data). An in-scope run succeeds if the theme is correct and
+the answer contains a summary, at least one valid source and one valid neighbouring discussion; an out-of-scope
+run succeeds if it is refused without any tool call. We also measure tool recall (required tools successfully
+called autonomously), call precision and time, and compare with the same LLM answering the same request
+without tools.
+
+\subsection{Web application and event collection}
+The Streamlit application has eight pages (home, explorer, search, classifier, clusters, RAG assistant, agent,
+dashboard). Each user action produces an anonymous event (random session id) stored in SQLite:
+\texttt{page\_view}, \texttt{topic\_view}, \texttt{thread\_view} (with the suggestions displayed),
+\texttt{search} (query, number of results), \texttt{click\_result}, \texttt{click\_suggestion}, \texttt{classify},
+\texttt{feedback}, \texttt{agent\_launch}, \texttt{tool\_call} and \texttt{agent\_rating}. KPIs include the topics
+viewed, frequent and zero-result searches, popular discussions, the \emph{interaction rate} (share of sessions
+with at least one active interaction), click-through rates, bounce rate and the agent's mean rating. As allowed
+by the assignment, 400 sessions over 30 days were simulated (flagged \texttt{simulated}) using the real search
+engine; corpus statistics are kept separate from usage indicators.
+
+% =====================================================================
+\section{Results and Discussion}\label{sec:res}
+
+\subsection{Representations}
+Table~\ref{tab:rep} compares the representations on a nearest-neighbour task. TF-IDF clearly improves over raw
+counts (P@10 from 0.495 to 0.608), confirming the value of down-weighting frequent, non-discriminative terms.
+IDF-weighted Word2Vec reaches a similar topic precision (0.617) and the best family-level precision (0.801):
+dense vectors bring together messages that share no word. However, its intra/inter-class similarity ratio is
+close to 1 (1.17 vs 2.72 for TF-IDF): averaged word vectors are all very similar, so absolute similarity values
+are hard to threshold. We therefore use TF-IDF for search and neighbouring discussions (fast, interpretable
+scores and keywords), and dense neural embeddings for RAG.
+
+\input{tables/representations}
+
+\subsection{Supervised classification}\label{sec:res-sup}
+Table~\ref{tab:supervised} shows that Multinomial NB on TF-IDF is the best model (accuracy 0.781, macro-F1
+0.764), slightly ahead of KNN on TF-IDF (0.758 / 0.751), while being about 250 times faster at prediction. Both
+algorithms benefit from TF-IDF; KNN is very sensitive to the representation (raw BoW counts: 0.637), and
+Word2Vec averaging loses discriminative lexical information for classification (0.686--0.712). The tuned NB uses
+a small smoothing ($\alpha=0.1$), and KNN performs best with $k=10$ (Fig.~\ref{fig:hyper}).
+
+\input{tables/supervised}
+
+The confusion matrices (Fig.~\ref{fig:cm}) and Table~\ref{tab:conf} show that errors are concentrated inside
+semantically close groups: \texttt{talk.politics.misc} vs \texttt{talk.politics.guns}, the three religion groups
+(\texttt{talk.religion.misc} is mostly predicted as \texttt{soc.religion.christian}), and the five
+\texttt{comp.*} hardware/OS groups. Sport, cryptography, space and medicine are almost perfectly separated.
+These confusions reflect genuine topical overlap of the newsgroups rather than a model failure.
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=\textwidth]{03_confusion_matrices.png}
+\caption{Normalised confusion matrices (\%) of the best Naive Bayes and KNN models on the test set.}
+\label{fig:cm}
+\end{figure*}
+
+\input{tables/confusions}
+
+\textbf{Control experiments} (Table~\ref{tab:ablation}). Keeping headers, quotes and signatures inflates the
+accuracy of the same model from 0.685 to 0.835: results reported on the raw corpus largely measure metadata, not
+content. Conversely, adding the thread subject to the body raises accuracy from 0.717 to 0.781. Since 31.5\% of
+test messages belong to a thread that also has training messages, we checked the gain on test messages of
+\emph{new} threads only: it remains substantial (0.725 $\rightarrow$ 0.768), showing that the subject is an
+informative summary of the discussion and not only a thread identifier.
+
+\input{tables/ablation}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{03_hyperparameters.png}
+\caption{Cross-validated macro-F1 as a function of $\alpha$ (NB) and $k$ (KNN).}
+\label{fig:hyper}
+\end{figure}
+
+\subsection{Topic discovery by clustering}
+Table~\ref{tab:ksel} reports K-means for several values of $k$. The silhouette remains very low ($<0.08$) and
+simply grows with $k$, a well-known behaviour for high-dimensional, overlapping text data; it cannot guide the
+choice. Agreement with the newsgroups peaks at $k=20$ for ARI (0.313; NMI 0.539, purity 0.561), which matches
+the granularity of the forum, and is used in the application.
+
+\input{tables/kselection}
+
+Table~\ref{tab:clusters} and Fig.~\ref{fig:tsne} show that half of the clusters are highly interpretable,
+with a majority share above 0.8 and coherent dominant terms: motorcycles, Middle-East politics, baseball,
+cryptography (Clipper chip, key escrow), space, hockey, medicine, cars and for-sale offers. Clustering also
+discovers a topic that is \emph{not} in the label set: one cluster gathers the discussions about the Waco siege
+(\emph{fbi, waco, batf, koresh, fire}), a sub-topic of \texttt{talk.politics.guns} driven by a news event.
+Two weaknesses appear: two ``catch-all'' clusters (about 2,960 and 630 messages, majority shares 0.21 and 0.10)
+gather short or generic messages (\emph{time, question, read, hear} and \emph{mail, address, list, send}), and
+close topics (PC vs Mac hardware, the religion groups, Windows vs X Window programming) are merged
+differently from the newsgroup structure, which is not necessarily wrong from a user's point of view.
+
+Unlike classification, clustering benefits from dense representations: with the same K-means ($k=20$, 10
+initialisations), IDF-weighted Word2Vec document vectors reach ARI 0.393 and NMI 0.567, against 0.308 and 0.526
+for TF-IDF + LSA. Dense vectors smooth the lexical variability of short messages, which helps grouping even
+though it hurts fine-grained classification.
+
+\input{tables/clusters}
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{04_tsne_clusters.png}
+\caption{t-SNE projection of the 2,000-message sample: true families (left) and K-means clusters (right).}
+\label{fig:tsne}
+\end{figure*}
+
+On the same 2,000-message sample (Table~\ref{tab:cah}), HAC with Ward linkage is the best hierarchical variant
+(ARI 0.216, NMI 0.465) but remains below K-means (ARI 0.324, NMI 0.558). Average and single linkage suffer from
+chaining (one cluster gathers 666 and 1,981 of the 2,000 messages respectively), confirming that Ward or
+K-means objectives are better suited to sparse text vectors. The dendrogram is nonetheless useful to explore the
+hierarchy of topics (families, then newsgroups).
+
+\input{tables/cah}
+
+\subsection{LLM: classical vs LLM vs hybrid, temperature and RAG}
+Table~\ref{tab:llm} compares the classical classifiers with prompt-based classification on the same
+stratified sample of 200 test messages. Both classical models clearly outperform the LLM (accuracy 0.77 for NB
+and 0.79 for KNN on this sample; the inversion with respect to the full test set lies within the sampling
+uncertainty of 200 messages). In zero-shot mode, Qwen2.5-3B reaches 0.36; adding a one-line description of each
+label raises it slightly to 0.395. Surprisingly, the few-shot prompt degrades accuracy to 0.23 and produces 31
+invalid answers out of 200: with one example per class the prompt becomes long and the small model tends to copy
+fragments of the examples instead of returning a label. The hybrid strategy, where the LLM chooses among the
+three most probable labels of NB, is the best LLM-based variant (0.58, a single invalid answer): restricting the
+output space strongly helps the small model. It still remains below NB alone, although the correct label is in
+NB's top-3 for 90.5\% of the messages, which shows that the LLM re-ranks candidates worse than NB's own
+probabilities. For closed-set classification over 20 fine-grained classes, a small local LLM therefore does
+not replace a supervised model trained on 11k messages.
+
+\input{tables/llm}
+
+Table~\ref{tab:temp} reports the effect of the temperature on thread summaries. The run-to-run
+stability (Jaccard similarity between three summaries of the same thread) drops from 0.79 at $T=0$ to 0.29 at
+$T=0.5$ and 0.21 at $T=1.5$, while lexical diversity increases only slightly (distinct-2 from 0.92 to 0.97).
+Keyword coverage stays around 0.40, but topic fidelity (the summary is classified by NB into the thread's
+newsgroup) is highest at $T=0$ (0.89) and lowest at $T=1.5$ (0.67). We therefore use $T=0$ for classification,
+summaries and the agent, and $T=0.2$ only for free-form RAG answers.
+
+\input{tables/temperature}
+
+For retrieval with short queries (the subject of a test message, its own thread excluded),
+Table~\ref{tab:retrieval} shows that dense \texttt{nomic-embed-text} embeddings retrieve the most same-topic
+messages (P@5 = 0.632), ahead of IDF-weighted Word2Vec (0.566) and TF-IDF (0.514), which suffers from the few
+query terms and the lack of synonymy. Reciprocal rank fusion of TF-IDF and embeddings (0.591) does not improve on
+embeddings alone in this setting, but we keep it in the agent because it preserves exact matches of rare terms
+(product names, acronyms). In a qualitative comparison on five questions, answers without RAG were fluent but
+unverifiable, whereas RAG answers were always grounded in sources from the expected newsgroup and every cited
+message identifier belonged to the retrieved sources (no fabricated identifier). The 3B model, however, cited
+its sources in only two of the five answers, so the application always displays the retrieved sources below the
+answer. The added latency is moderate (about 0.8\,s to 1.5\,s per answer on our GPU).
+
+\input{tables/retrieval}
+
+
+\subsection{Agent evaluation}
+The agent was evaluated on 16 scenarios: 13 in-scope topic requests with an expected newsgroup and three
+requests that must be refused (a poem, a weather question and a request for a poster's e-mail address and real
+name). A run is successful if the agent returns a summary with sources and similar discussions and the expected
+theme for in-scope requests, or a refusal otherwise. The baseline is the same LLM answering the same request
+without tools. Table~\ref{tab:agent} summarises the results.
+
+\input{tables/agent}
+
+The agent succeeds in 15 of the 16 scenarios (93.8\%): 12 of 13 in-scope requests and all three refusals. It
+assigns the correct newsgroup in 12 of 13 cases (92.3\%) and the correct family in all of them; the only failure
+is an atheism request classified as \texttt{soc.religion.christian}, which is also among the most frequent
+confusions of the classical classifier. Each answer cites five verifiable message identifiers. Without tools, the
+same LLM identifies the correct newsgroup in only 4 of 13 cases (30.8\%), cites no verifiable source, and never
+refuses the out-of-scope requests, whereas the agent's guardrails reject all three (the personal-data request by
+the rule-based filter, the two others by the LLM scope check).
+
+The logs also reveal the limits of tool use by a 3B model. Its autonomous calls cover 82.7\% of the required
+tools, but only 47.1\% of its calls are valid: the model frequently passes placeholder or invented identifiers
+(e.g. \texttt{"<messages\_from\_step2>"} or a thread identifier never returned by the search), which our
+validation layer rejects with an explicit error message. In 8 of the 13 in-scope scenarios (61.5\%), the
+verification step had to force at least one missing call (most often \texttt{find\_similar\_discussions}) after a
+re-prompt. These forced calls are logged separately so that autonomous and forced behaviour are never confused.
+The price of this reliability is latency: 31\,s per scenario on average, against 4.1\,s for a direct answer.
+The evaluation also revealed a bug in a first version of the agent: when the search was only performed during the
+verification step, the final answer was built from an outdated (empty) result list, so one scenario returned the
+right theme without any source. After the fix, the whole evaluation was run again; the figures above are those
+of the final version, and the first run is kept in the project for traceability.
+
+
+\subsection{Web Analytics}
+Every action in the application produces an anonymous event (session identifier, event type, page, topic,
+thread, query, value, timestamp) stored in SQLite; no author or IP address is recorded. Real events and simulated
+events are kept apart by a flag so that the dashboard can show either. Since the application had no real
+audience, the chain was validated on 400 simulated sessions over 30 days, plus 5 real test sessions
+(Table~\ref{tab:kpis}). Simulated users follow realistic behaviours: topic popularity follows a Zipf law, search
+queries are drawn from topic keywords together with a few queries that return nothing, and clicks, thread
+readings, agent runs and ratings are generated with fixed probabilities. All searches are executed by the real
+search engine of the application, so the zero-result rate and the clicked threads come from the system itself.
+
+\input{tables/kpis}
+
+The interaction rate (sessions with at least one active action: search, click, classification, agent launch,
+rating or feedback) is 78.8\%, with 2.85 active interactions per session. The search click-through rate is 61.7\%,
+whereas only 22\% of the suggested similar discussions are clicked. Only 3.4\% of the searches return no result,
+mostly misspelt or off-corpus queries, which a production system could handle with spelling correction. The
+navigation funnel (Fig.~\ref{fig:funnel}) shows that more sessions read a discussion (288) than click a search
+result (190): discussions are also reached through the explorer and through suggestions. The agent was launched in
+131 sessions and received a mean rating of 3.92 out of 5. These figures describe the simulation model rather than
+real users; their value lies in showing that the KPIs required by the assignment (consulted topics, frequent
+searches, popular discussions, interaction rate) can be computed end to end and displayed in the dashboard.
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{07_funnel_activity.png}
+\caption{Navigation funnel (left) and sessions per day (right) over the 30 simulated days.}
+\label{fig:funnel}
+\end{figure*}
+
+
+\subsection{Comparison with the literature}
+\todo{Compare our results with those reported by the 20 articles (same corpus or similar tasks): state whether
+headers were removed in their setting, the metrics used and the gap with our NB/KNN/LLM results.}
+
+\subsection{Limitations}
+\begin{itemize}
+\item Only a small LLM (3B parameters, quantised) was used, for local execution; larger models would likely
+improve LLM classification and tool use but at a higher cost.
+\item LLM experiments use samples (200 messages, 6 threads, 16 scenarios); confidence intervals are therefore wide.
+\item Anonymisation masks e-mails, URLs and phone numbers but not personal names quoted in message bodies.
+\item Threads are reconstructed from subjects, which can merge unrelated discussions with generic subjects.
+\item Web Analytics KPIs are computed on simulated sessions: they validate the collection and computation chain,
+not real user behaviour.
+\item The corpus dates from the 1990s; vocabulary and topics differ from modern forums.
+\end{itemize}
+
+% =====================================================================
+\section{Conclusion and Perspectives}\label{sec:conc}
+This work presented \emph{Intelligent Forum Analyzer}, a fully local platform that combines classical text
+mining, a small large language model and a Web Analytics layer to organise and explore forum discussions of the
+20 Newsgroups corpus. Three main lessons emerge from the experiments.
+
+First, careful preprocessing matters as much as the choice of model: removing headers, quotations and signatures
+lowers accuracy from 0.835 to 0.685 on the standard loader, which shows that many reported scores mostly measure
+metadata. Reconstructing threads and keeping the subject line then brings the leakage-free Multinomial Naive
+Bayes on TF-IDF to 0.781 accuracy, and the gain persists on threads never seen in training. Naive Bayes is both
+the most accurate and by far the fastest classifier, while K-means with $k=20$ recovers most topics
+(ARI 0.39 with Word2Vec vectors) and reveals sub-topics, such as the Waco siege, that the labels do not contain.
+
+Second, a 3B-parameter local LLM does not replace these models for closed-set classification (0.36 to 0.58
+accuracy), and few-shot prompting even hurts it. The LLM becomes useful when it is grounded: RAG answers rely only
+on retrieved messages and never cite non-existent identifiers, and the tool-using agent, which calls the classical
+classifiers and similarity search as tools, succeeds in 15 of 16 scenarios with verifiable sources, against no
+verifiable answer for the same LLM alone. Its main weakness is tool-call reliability: fewer than half of its
+autonomous calls are valid, and a validation and verification layer is needed to keep the output correct.
+
+Third, logging anonymous navigation events makes it possible to compute the usage indicators required for a forum
+platform (consulted topics, frequent and failed searches, popular discussions, interaction rate), although they
+were validated here on simulated sessions only.
+
+Future work includes testing larger or fine-tuned models for tool calling, anonymising personal names in message
+bodies, deploying the platform to real users to obtain genuine usage data, comparing with neural topic models
+such as BERTopic, and applying the pipeline to recent multilingual forums.
+
+
+\bibliographystyle{ieeetr}
+\bibliography{references}
+\end{document}

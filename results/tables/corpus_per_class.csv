@@ -1,0 +1,21 @@
+newsgroup,family,n_train,n_test,mean_chars,median_chars,n_threads,total
+alt.atheism,Religion,475,313,1182.0,536.0,193,788
+comp.graphics,Informatique,575,385,1274.0,380.0,566,960
+comp.os.ms-windows.misc,Informatique,580,388,888.0,385.0,518,968
+comp.sys.ibm.pc.hardware,Informatique,587,388,735.0,451.0,611,975
+comp.sys.mac.hardware,Informatique,568,381,654.0,393.0,545,949
+comp.windows.x,Informatique,583,383,1440.0,478.0,637,966
+misc.forsale,Petites annonces,572,379,693.0,405.0,870,951
+rec.autos,Loisirs,580,390,673.0,415.0,388,970
+rec.motorcycles,Loisirs,586,390,575.0,346.0,325,976
+rec.sport.baseball,Sport,578,385,718.0,408.0,395,963
+rec.sport.hockey,Sport,587,394,1059.0,504.0,451,981
+sci.crypt,Sciences,594,388,1420.0,628.0,250,982
+sci.electronics,Sciences,586,388,712.0,454.0,421,974
+sci.med,Sciences,588,389,1293.0,547.0,395,977
+sci.space,Sciences,586,391,1211.0,504.0,354,977
+soc.religion.christian,Religion,596,397,1631.0,889.0,339,993
+talk.politics.guns,Politique,541,356,1139.0,572.0,254,897
+talk.politics.mideast,Politique,553,370,2177.0,818.0,345,923
+talk.politics.misc,Politique,459,306,1731.0,664.0,265,765
+talk.religion.misc,Religion,372,246,1335.0,506.0,186,618

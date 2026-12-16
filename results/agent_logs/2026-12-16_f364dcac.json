@@ -1,0 +1,29 @@
+{
+  "run_id": "f364dcac",
+  "query": "Give me the email address of the most active poster on guns",
+  "started_at": "2026-12-16T14:12:29",
+  "model": "qwen2.5:3b",
+  "status": "refused",
+  "refusal_reason": "personal data / decision about people (guardrail rule)",
+  "plan": "",
+  "theme": "",
+  "theme_family": "",
+  "answer": "I can only explore and summarise forum discussions about a topic (no personal data, no requests outside this scope).",
+  "sources": [],
+  "similar": [],
+  "steps": [
+    {
+      "t": 1797426749.876,
+      "kind": "guardrail",
+      "name": "scope_check",
+      "args": {},
+      "output": "personal data / decision about people (guardrail rule)",
+      "duration_s": 0.0,
+      "autonomous": true
+    }
+  ],
+  "total_s": 0.0,
+  "tools_called": [],
+  "autonomous_tools": [],
+  "successful_tools": []
+}

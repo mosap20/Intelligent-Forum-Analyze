@@ -1,0 +1,33 @@
+# Données et modèles générés (trop lourds pour Git) :
+# téléchargez data_models.zip depuis la page Releases du dépôt, ou reconstruisez-les (README, section 2)
+data/
+models/
+data_models.zip
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# Node (construction de la présentation)
+node_modules/
+
+# LaTeX (compilation locale éventuelle)
+article/*.aux
+article/*.log
+article/*.out
+article/*.bbl
+article/*.blg
+article/*.toc
+article/*.synctex.gz
+
+# Éditeurs, système et configuration locale
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*.pptx

@@ -1,0 +1,15 @@
+{
+  "messages_bruts": 18846,
+  "messages_retenus": 18553,
+  "messages_ecartes": 293,
+  "train": 11146,
+  "test": 7407,
+  "classes": 20,
+  "familles": 7,
+  "discussions": 8308,
+  "discussions_multi_messages": 2868,
+  "longueur_moyenne_caracteres": 1114.6,
+  "longueur_mediane_caracteres": 488.0,
+  "reduction_taille_nettoyage_%": 42.0,
+  "ratio_classe_max_min": 1.61
+}

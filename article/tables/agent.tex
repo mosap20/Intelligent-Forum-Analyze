@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Evaluation of the discussion-synthesis agent vs. the same LLM without tools.}
+\label{tab:agent}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Metric} & \textbf{Agent (tools)} & \textbf{LLM only (no agent)} \\
+\midrule
+Task success rate (16 scenarios) & 0.94 & 0.00 \\
+Success, in-scope scenarios (13) & 0.92 & 0.00 \\
+Correct refusal, out-of-scope (3) & 1.00 & 0.00 \\
+Correct newsgroup (in-scope) & 0.92 & 0.31 \\
+Correct family (in-scope) & 1.00 & -- \\
+Tool recall (autonomous calls) & 0.83 & -- \\
+Tool-call precision (autonomous) & 0.47 & -- \\
+Scenarios needing a forced call & 0.61 & -- \\
+Verifiable sources per answer & 5.00 & 0.00 \\
+Mean execution time (s) & 31.38 & 4.06 \\
+\bottomrule
+\end{tabular}
+\end{table}

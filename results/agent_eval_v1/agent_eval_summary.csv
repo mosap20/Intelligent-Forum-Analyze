@@ -1,0 +1,11 @@
+,Agent (outils),Sans agent (LLM seul)
+taux de réussite global,0.875,0.0
+réussite — dans le périmètre,0.846,0.0
+refus correct — hors périmètre,1.0,0.0
+thème correct (20 classes),0.923,0.308
+famille correcte,1.0,
+rappel des outils (autonome),0.827,
+précision des appels (autonome),0.459,
+scénarios avec repli forcé,0.615,
+sources vérifiables / réponse,4.615,0.0
+temps moyen (s),36.316,4.603

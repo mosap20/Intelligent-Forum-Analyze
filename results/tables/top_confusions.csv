@@ -1,0 +1,11 @@
+réel,prédit,erreurs
+talk.politics.misc,talk.politics.guns,111
+talk.religion.misc,soc.religion.christian,100
+alt.atheism,soc.religion.christian,74
+comp.os.ms-windows.misc,comp.sys.ibm.pc.hardware,39
+misc.forsale,comp.sys.ibm.pc.hardware,34
+talk.religion.misc,alt.atheism,32
+comp.sys.ibm.pc.hardware,comp.sys.mac.hardware,31
+comp.windows.x,comp.graphics,29
+comp.os.ms-windows.misc,comp.graphics,28
+sci.electronics,comp.sys.ibm.pc.hardware,28

@@ -1,0 +1,7 @@
+méthode,accuracy,précision (macro),rappel (macro),F1 (macro),réponses invalides,latence (s/msg)
+Naïve Bayes (TF-IDF),0.77,0.796,0.77,0.755,0,0.0
+KNN (TF-IDF),0.79,0.805,0.79,0.781,0,0.0
+LLM P1 zero-shot,0.36,0.449,0.36,0.345,12,0.108
+LLM P2 zero-shot + descriptions,0.395,0.457,0.395,0.374,12,0.112
+LLM P3 few-shot,0.23,0.424,0.23,0.222,31,0.311
+Hybride NB top-3 + LLM,0.58,0.596,0.58,0.574,1,0.158

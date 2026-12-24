@@ -27,12 +27,19 @@ pip install -r requirements.txt
    ```
 2. Télécharger **`data_models.zip`** depuis la page **Releases** du dépôt et le décompresser **à la racine**
    du projet : on doit obtenir les dossiers `data/` et `models/` à côté de `src/`.
-3. Lancer l'application :
+3. Construire l'interface React (une seule fois, [Node.js](https://nodejs.org) 20 ou plus) :
    ```powershell
-   streamlit run app/app.py
+   npm install --prefix frontend
+   npm run build --prefix frontend
    ```
-   Elle s'ouvre sur http://localhost:8501. Sans Ollama, tout fonctionne sauf l'assistant RAG, l'agent et la
-   comparaison LLM du classifieur.
+4. Lancer l'application :
+   ```powershell
+   uvicorn api.main:app --port 8000
+   ```
+   Elle s'ouvre sur http://localhost:8000. Pour modifier l'interface, lancer en plus
+   `npm run dev --prefix frontend` (http://localhost:5180, rechargement automatique).
+   L'ancienne interface reste disponible : `streamlit run app/app.py`. Sans Ollama, tout fonctionne sauf l'assistant RAG, l'agent et la
+   comparaison LLM du classifieur ; la page Agent permet alors de revoir les exécutions enregistrées.
 
 Sans le zip, les dossiers `data/` et `models/` se reconstruisent avec les étapes de la section 2 (~45 min).
 Les résultats (`results/`), les notebooks exécutés, l'article et la présentation sont déjà dans le dépôt.
@@ -61,7 +68,7 @@ ollama pull nomic-embed-text
 | 4. Index sémantique (embeddings) | `python -m scripts.build_index` | ~3 min (GPU) |
 | 5. Notebooks 05 → 07 (Ollama requis) | `python -m scripts.make_notebooks --execute --only 05,06,07` | ~25 min |
 | 6. Trafic simulé (tableau de bord) | `python -m scripts.simulate_traffic --sessions 400 --days 30` | ~1 min |
-| 7. Application web | `streamlit run app/app.py` | — |
+| 7. Application web | `uvicorn api.main:app --port 8000` | — |
 | 8. Tableaux de l'article | `python -m scripts.make_article_tables` (puis copier `results/figures/*.png` dans `article/figures/`) | quelques s |
 | 9. Présentation | `python -m scripts.export_deck_data` puis `node presentation/build_deck.js` (pptxgenjs, react-icons, sharp) | quelques s |
 
@@ -78,7 +85,11 @@ sources périmées après relance, est conservée dans `results/agent_eval_v1/` 
 ## 3. Structure du projet
 
 ```
-├── app/app.py                  Application Streamlit (8 pages)
+├── frontend/                   Interface React (8 pages, Vite + TypeScript)
+│   ├── src/pages/              Une page par fichier
+│   └── src/styles/             Design system Agentflow + compléments (app.css)
+├── api/main.py                 API FastAPI : expose src/ à l'interface React
+├── app/app.py                  Ancienne application Streamlit (8 pages)
 ├── app/ui.py                   Identité visuelle : CSS, cartes, badges, style des graphiques
 ├── .streamlit/config.toml      Thème Streamlit (couleurs, barre latérale)
 ├── src/

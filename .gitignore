@@ -14,6 +14,7 @@ venv/
 
 # Node (construction de la présentation)
 node_modules/
+frontend/dist/
 
 # LaTeX (compilation locale éventuelle)
 article/*.aux
